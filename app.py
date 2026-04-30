@@ -255,6 +255,9 @@ except Exception as e:
     st.error(f"Could not read file: {e}")
     st.stop()
 
+if "Qty On Hand" in df.columns:
+    df = df.rename(columns={"Qty On Hand": "Quantity"})
+
 # Required columns
 for col in ["Type", "Item", "Amount"]:
     if col not in df.columns:
